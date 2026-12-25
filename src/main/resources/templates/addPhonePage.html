@@ -1,0 +1,99 @@
+<!DOCTYPE HTML>
+<html>
+<head data-th-replace="fragments/headers::head(title='Add Mobile Phone')">Add Phone</head>
+
+<body>
+<div class="container">
+    <div data-th-replace="phonesPage::top">....</div>
+
+    <h2>Add Mobile Phone</h2>
+
+    <form data-th-action="@{/addPhone}" data-th-object="${addPhoneForm}" method="POST">
+        <!-- Phone Category -->
+        <div class="form-group">
+            <label for="phoneType">Category</label>
+            <select id="phoneType" class="form-control" data-th-field="*{phoneType}">
+                <option value="FlagshipSmartphone">Flagship Smartphone</option>
+                <option value="BudgetSmartphone">Budget Smartphone</option>
+                <option value="FeaturePhone">Feature Phone</option>
+            </select>
+        </div>
+
+        <!-- Common Fields -->
+        <div class="form-group">
+            <label data-th-for="brandName">Brand Name</label>
+            <input type="text" class="form-control" placeholder="e.g. Samsung, Apple, Nokia" data-th-field="*{brandName}"/>
+            <small class="text-danger" data-th-if="${#fields.hasErrors('brandName')}" data-th-errors="*{brandName}"></small>
+        </div>
+
+        <div class="form-group">
+            <label data-th-for="brandCountry">Brand Country</label>
+            <input type="text" class="form-control" placeholder="e.g. South Korea, USA" data-th-field="*{brandCountry}"/>
+        </div>
+
+        <div class="form-group">
+            <label data-th-for="model">Model</label>
+            <input type="text" class="form-control" placeholder="e.g. Galaxy S24 Ultra" data-th-field="*{model}"/>
+            <small class="text-danger" data-th-if="${#fields.hasErrors('model')}" data-th-errors="*{model}"></small>
+        </div>
+
+        <div class="form-group">
+            <label data-th-for="price">Price ($)</label>
+            <input type="number" step="0.01" class="form-control" placeholder="Enter price" data-th-field="*{price}"/>
+            <small class="text-danger" data-th-if="${#fields.hasErrors('price')}" data-th-errors="*{price}"></small>
+        </div>
+
+        <div class="form-group">
+            <label data-th-for="releaseYear">Release Year</label>
+            <input type="number" class="form-control" placeholder="2024" data-th-field="*{releaseYear}"/>
+            <small class="text-danger" data-th-if="${#fields.hasErrors('releaseYear')}" data-th-errors="*{releaseYear}"></small>
+        </div>
+
+        <hr/>
+        <h5>Smartphone Specifications (for Flagship / Budget Smartphone)</h5>
+
+        <div class="form-group">
+            <label data-th-for="os">Operating System (OS)</label>
+            <input type="text" class="form-control" placeholder="Android / iOS" data-th-field="*{os}"/>
+        </div>
+
+        <div class="form-group">
+            <label data-th-for="ramGb">RAM (GB)</label>
+            <input type="number" class="form-control" data-th-field="*{ramGb}"/>
+        </div>
+
+        <div class="form-group">
+            <label data-th-for="storageGb">Storage (GB)</label>
+            <input type="number" class="form-control" data-th-field="*{storageGb}"/>
+        </div>
+
+        <div class="form-group">
+            <label data-th-for="cameraMp">Camera (MP)</label>
+            <input type="number" class="form-control" data-th-field="*{cameraMp}"/>
+        </div>
+
+        <div class="form-check mb-3">
+            <input type="checkbox" class="form-check-input" id="has5G" data-th-field="*{has5G}"/>
+            <label class="form-check-label" for="has5G">Supports 5G</label>
+        </div>
+
+        <hr/>
+        <h5>Feature Phone Specifications (for Feature Phone)</h5>
+
+        <div class="form-group">
+            <label data-th-for="batteryMah">Battery Capacity (mAh)</label>
+            <input type="number" class="form-control" data-th-field="*{batteryMah}"/>
+        </div>
+
+        <div class="form-check mb-3">
+            <input type="checkbox" class="form-check-input" id="hasFlashlight" data-th-field="*{hasFlashlight}"/>
+            <label class="form-check-label" for="hasFlashlight">Has Flashlight</label>
+        </div>
+
+        <div class="form-group">
+            <input type="submit" class="btn btn-success" value="Add Phone"/>
+        </div>
+    </form>
+</div>
+</body>
+</html>

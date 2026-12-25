@@ -1,0 +1,68 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Mobile Phones</title>
+    <!-- See configuration in WebMvcConfig.java -->
+    <link href="/css/app.css" rel="stylesheet" media="screen"/>
+    <link data-th-href="@{/webjars/bootstrap/css/bootstrap.min.css}" rel="stylesheet" media="screen"/>
+    <script data-th-src="@{/webjars/jquery/jquery.min.js}"></script>
+    <script data-th-src="@{/webjars/popper.js/umd/popper.min.js}"></script>
+    <script data-th-src="@{/webjars/bootstrap/js/bootstrap.min.js}"></script>
+</head>
+
+<body>
+<div class="container">
+    <!-- Navigation fragment used across all pages -->
+    <div data-th-fragment="top"
+         style="border:0px solid #ccc;padding:5px;margin-bottom:20px;background-color:#eee;text-align:left;">
+        <a data-th-href="@{/}">Home</a>
+        | <a data-th-href="@{/phones}">All Phones</a>
+        | <a data-th-href="@{/addPhone}">Add Phone</a>
+        | <a data-th-href="@{/deletePhone}">Delete Phone</a>
+        | <a data-th-href="@{/searchPhones}">Search Phones</a>
+    </div>
+
+    <h2>Mobile Phones</h2>
+
+    <table class="table table-hover">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Category</th>
+            <th>Brand</th>
+            <th>Model</th>
+            <th>Price ($)</th>
+            <th>Year</th>
+            <th>Specifications</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr data-th-each="phone : ${allPhones}">
+            <td data-th-text="${phone.id}">1</td>
+            <td data-th-text="${phone.phoneTypeName}">FlagshipSmartphone</td>
+            <td data-th-text="${phone.brand != null ? phone.brand.name : 'N/A'}">Samsung</td>
+            <td data-th-text="${phone.model}">Galaxy S24</td>
+            <td data-th-text="${phone.price}">999.0</td>
+            <td data-th-text="${phone.releaseYear}">2024</td>
+            <td>
+                <!-- Details for Smartphone (Flagship / Budget) -->
+                <span data-th-if="${phone.phoneTypeName != 'FeaturePhone'}">
+                    OS: <span data-th-text="${phone.os}">Android</span>,
+                    RAM/Storage: <span data-th-text="${phone.ramGb}">8</span>/<span data-th-text="${phone.storageGb}">128</span> GB,
+                    Camera: <span data-th-text="${phone.cameraMp}">50</span> MP,
+                    5G: <span data-th-text="${phone.has5G ? 'Yes' : 'No'}">Yes</span>
+                </span>
+                <!-- Details for FeaturePhone -->
+                <span data-th-if="${phone.phoneTypeName == 'FeaturePhone'}">
+                    Battery: <span data-th-text="${phone.batteryMah}">1500</span> mAh,
+                    Flashlight: <span data-th-text="${phone.hasFlashlight ? 'Yes' : 'No'}">Yes</span>
+                </span>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
